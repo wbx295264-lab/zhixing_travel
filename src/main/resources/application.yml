@@ -1,0 +1,106 @@
+spring:
+    application:
+        name: zhixing_travel_assistant
+    datasource:
+        url: jdbc:postgresql://ip:port/db
+        username: <账号>
+        password: "${ZHIXING_DATASOURCE_PASSWORD}"
+        driver-class-name: org.postgresql.Driver
+
+
+    mail:
+        host: smtp.qq.com
+        port: 587
+        username: "${ZHIXING_MAIL_USERNAME}"
+        password: "${ZHIXING_MAIL_PASSWORD}"
+        properties:
+            mail:
+                smtp:
+                    auth: true
+                    starttls:
+                        enable: true
+                        required: true
+    data:
+        redis:
+            host: <ip>
+            port: <端口>
+            password: "${ZHIXING_REDIS_PASSWORD}"
+            timeout: 60000
+
+mybatis-plus:
+    configuration:
+        map-underscore-to-camel-case: true
+        log-impl: org.apache.ibatis.logging.nologging.NoLoggingImpl
+    global-config:
+        db-config:
+            id-type: assign_uuid
+
+
+
+server:
+    port: 10010
+    servlet:
+        context-path: /api
+
+logging:
+    level:
+        org.mybatis: WARN
+        com.baomidou.mybatisplus: WARN
+        dev.langchain4j.mcp: ERROR
+
+bigmodel:
+    api-key: "${BIGMODEL_API_KEY}"
+
+
+langchain4j:
+    community:
+        dashscope:
+            chat-model:
+                model-name: qwen3-max
+                api-key: "${DASHSCOPE_API_KEY}"
+            embedding-model:
+                model-name: text-embedding-v4
+                api-key: "${DASHSCOPE_API_KEY}"
+            streaming-chat-model:
+                model-name: qwen3-max
+                api-key: "${DASHSCOPE_API_KEY}"
+
+
+pgvector:
+    host: <ip>
+    port: <端口>
+    database: <数据库名>
+    user: <账号>
+    password: "${ZHIXING_PGVECTOR_PASSWORD}"
+    table: agent_embeddings
+    drop-table-first: false
+    create-table: true
+
+auth:
+    secret: "${ZHIXING_AUTH_SECRET}"
+
+
+pgcheckpoint:
+    host: <ip>
+    username: <账号>
+    password: "${ZHIXING_PGCHECKPOINT_PASSWORD}"
+    database: <数据库名>
+    port: <端口>
+
+rag:
+    docs-path: docs/rag
+    max-results: 8
+    min-score: 0.6
+    fallback-min-score: 0.45
+    parent-context:
+        enabled: true
+        max-results: 4
+    rerank:
+        enabled: false
+    multi-query:
+        enabled: true
+        count: 3
+        max-merged-results: 24
+    hyde:
+        enabled: false
+        max-chars: 600
